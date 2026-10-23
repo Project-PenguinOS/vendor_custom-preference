@@ -63,17 +63,19 @@ public class CustomSeekBarPreference extends SliderPreference {
 
     public CustomSeekBarPreference(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
+        // Before readLegacyAttrs, whose first snap writes the value over the summary.
+        mUserSummary = super.getSummary();
         readLegacyAttrs(context, attrs);
         initDefaults();
-        mUserSummary = super.getSummary();
         updateSummaryNow();
     }
 
     public CustomSeekBarPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
+        // Before readLegacyAttrs, whose first snap writes the value over the summary.
+        mUserSummary = super.getSummary();
         readLegacyAttrs(context, attrs);
         initDefaults();
-        mUserSummary = super.getSummary();
         updateSummaryNow();
     }
 
